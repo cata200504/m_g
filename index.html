@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora gráfica — Método gráfico</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Plotly.js CDN -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Calculadora gráfica — Método gráfico</h1>
+    <p class="subtitle">Introduce restricciones lineales (ax + by ≤ c, ≥ c, = c) y visualiza la región factible.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <form id="constraints-form" class="card">
+        <div class="form-row header-row">
+          <strong>Restricciones</strong>
+          <div class="actions">
+            <button type="button" id="add-constraint" class="btn">+ Añadir</button>
+            <button type="button" id="clear-all" class="btn secondary">Limpiar</button>
+          </div>
+        </div>
+
+        <div id="constraints-list">
+          <!-- constraint items appended here -->
+        </div>
+
+        <div class="form-row">
+          <label for="x-range">Rango X (viewport)</label>
+          <input id="x-min" class="small" type="number" value="-10" step="any" /> 
+          <input id="x-max" class="small" type="number" value="10" step="any" />
+          <label for="y-range">Rango Y</label>
+          <input id="y-min" class="small" type="number" value="-10" step="any" />
+          <input id="y-max" class="small" type="number" value="10" step="any" />
+        </div>
+
+        <div class="form-row actions-row">
+          <button type="button" id="plot-btn" class="btn primary">Graficar</button>
+          <button type="button" id="export-csv" class="btn">Exportar intersecciones (CSV)</button>
+          <div id="status" class="status"></div>
+        </div>
+      </form>
+
+      <aside class="manual card">
+        <h2>Manual de usuario</h2>
+        <ol>
+          <li><strong>Añadir restricciones:</strong> pulsa <em>+ Añadir</em> para crear una nueva fila de restricción.</li>
+          <li>Cada restricción tiene los campos <code>a</code>, <code>b</code>, operador (<code>≤</code>, <code>≥</code>, <code>=</code>) y <code>c</code>. Por ejemplo: <code>2x + 3y ≤ 12</code>.</li>
+          <li>Valores <code>a</code>, <code>b</code>, <code>c</code> pueden ser decimales y negativos. Si <code>a</code> o <code>b</code> son 0 la restricción se convierte en una recta horizontal o vertical o en una constante.</li>
+          <li>Puedes ajustar el rango de la gráfica (X e Y). La región factible se recorta al área visible para representación de regiones no acotadas.</li>
+          <li>Pulsa <em>Graficar</em> para calcular intersecciones y mostrar:
+            <ul>
+              <li>Las rectas (líneas) correspondientes a cada restricción.</li>
+              <li>Los puntos de intersección entre rectas.</li>
+              <li>El polígono sombreado que representa la región factible (si existe).</li>
+            </ul>
+          </li>
+          <li>Si la región es vacía (no factible), se mostrará un aviso.</li>
+          <li>Con <em>Exportar intersecciones</em> podrás descargar los puntos factibles en CSV.</li>
+        </ol>
+        <h3>Notas técnicas</h3>
+        <ul>
+          <li>La región factible se obtiene como la intersección de semiplanos (convexa). Para graficar se calcula el conjunto de puntos candidatos (intersecciones entre rectas y con bordes del viewport) que satisfacen todas las desigualdades, y luego se construye el <em>convex hull</em>.</li>
+          <li>Las restricciones de tipo <code>=</code> se tratan como dos restricciones (≤ y ≥) simultáneas.</li>
+          <li>Si sólo hay 1 o 2 puntos factibles el algoritmo mostrará puntos o líneas en lugar de un polígono.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="plot card">
+      <div id="plot" style="width:100%;height:600px;"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Listo para uso local — abre este archivo en tu navegador. Desarrollado para enseñanza y visualización del método gráfico.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
